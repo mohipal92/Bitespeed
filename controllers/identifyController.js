@@ -17,7 +17,7 @@ exports.identifyContact = (req, res) => {
   db.query(findQuery, [email, phoneNumber], (err, matches) => {
     if (err) return res.status(500).json(err);
 
-    // ✅ CASE 1: No existing contact
+    // CASE 1: No existing contact
     if (matches.length === 0) {
       const insertPrimary = `
         INSERT INTO Contact (email, phoneNumber, linkPrecedence)
@@ -38,7 +38,7 @@ exports.identifyContact = (req, res) => {
       });
     }
 
-    // ✅ CASE 2: Matches found → handle merging
+    //  CASE 2: Matches found → handle merging
 
     // STEP 2: Find all related contacts (including linked ones)
     const ids = matches.map(m => m.linkedId || m.id);
